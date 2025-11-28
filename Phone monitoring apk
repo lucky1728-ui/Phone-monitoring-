@@ -1,0 +1,29 @@
+import requests
+import os
+from pathlib import Path
+
+def download_phone_monitoring_apk():
+    apk_url = "https://github.com/Elbattar/Android-Monitoring-App/releases/download/v1.0/MonitoringApp.apk"
+    output_dir = Path("./monitoring_apks")
+    output_dir.mkdir(exist_ok=True)
+    
+    try:
+        response = requests.get(apk_url, stream=True)
+        response.raise_for_status()
+        
+        filename = "phone_monitoring.apk"
+        filepath = output_dir / filename
+        
+        with open(filepath, 'wb') as f:
+            for chunk in response.iter_content(chunk_size=8192):
+                f.write(chunk)
+        
+        print(f"Downloaded phone monitoring APK to: {filepath}")
+        return str(filepath)
+    
+    except Exception as e:
+        print(f"Error downloading APK: {str(e)}")
+        return None
+
+if __name__ == "__main__":
+    download_phone_monitoring_apk()
